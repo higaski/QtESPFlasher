@@ -16,7 +16,7 @@ if(NOT TARGET flasher)
     GITHUB_REPOSITORY
     "espressif/esp-serial-flasher"
     VERSION
-    2.1.0
+    2.2.0
     SYSTEM
     ON
     OPTIONS

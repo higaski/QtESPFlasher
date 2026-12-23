@@ -34,7 +34,7 @@ jobs:
           path: ${{ env.ARTIFACT_PATH }}
 
   x86_64-w64-mingw32-gcc:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v6
         with:
@@ -42,7 +42,7 @@ jobs:
       - name: Install prerequisites
         run: |
           sudo apt update -y
-          sudo apt install -y libz-mingw-w64 libz-mingw-w64-dev mingw-w64 ninja-build
+          sudo apt install -y gfortran-mingw-w64 libz-mingw-w64 libz-mingw-w64-dev mingw-w64 ninja-build
           sudo pip install aqtinstall --break-system-packages --ignore-installed
       - run: cmake --preset "Release x86_64-w64-mingw32-gcc"
       - run: cmake --build build --parallel --target QtESPFlasher
