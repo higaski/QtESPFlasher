@@ -1,7 +1,7 @@
 # Changelog
 
-## 2.1.0
-- Update to esp-serial-flasher 2.1.0
+## 2.2.0
+- Update to esp-serial-flasher 2.2.0
 
 ## 1.11.0
 - Update to esp-serial-flasher 1.11.0
