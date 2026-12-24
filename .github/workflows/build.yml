@@ -28,7 +28,7 @@ jobs:
         run: |
           echo "ARTIFACT_NAME=$(find build -type f -name "QtESPFlasher-*.zip" -printf "%f\n")" >> $GITHUB_ENV
           echo "ARTIFACT_PATH=$(find build -type f -name "QtESPFlasher-*.zip")" >> $GITHUB_ENV
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v5
         with:
           name: ${{ env.ARTIFACT_NAME }}
           path: ${{ env.ARTIFACT_PATH }}
