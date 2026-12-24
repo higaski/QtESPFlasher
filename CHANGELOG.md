@@ -1,5 +1,8 @@
 # Changelog
 
+##
+- Bugfix make buttons mutually exclusive ([#17](https://github.com/higaski/QtESPFlasher/issues/17))
+
 ## 2.2.0
 - Update to esp-serial-flasher 2.2.0
 

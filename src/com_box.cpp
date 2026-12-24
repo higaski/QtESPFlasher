@@ -92,7 +92,7 @@ ComBox::ComBox(QWidget* parent) : QGroupBox{parent} {
   layout->addWidget(_before_combobox, 0, 2);
   layout->addWidget(_after_combobox, 1, 2);
   layout->addWidget(new QLabel{"Options"}, 2, 1, Qt::AlignRight);
-  layout->addLayout(row, 2, 2, Qt ::AlignHCenter);
+  layout->addLayout(row, 2, 2, Qt::AlignHCenter);
   layout->addWidget(new QLabel{"Target"}, 0, 3, Qt::AlignRight);
   layout->addWidget(_chip_combobox, 0, 4);
   layout->addWidget(new QLabel{"Com"}, 1, 3, Qt::AlignRight);
@@ -138,6 +138,8 @@ void ComBox::buttonClicked(bool start,
   if (start) {
     auto text{button->text()};
     button->setText("Stop");
+    auto other_button{button == _flash_button ? _erase_button : _flash_button};
+    other_button->setEnabled(false);
 
     QString const chip{_chip_combobox->currentText()};
     QString const port{_port_combobox->currentText()};
@@ -167,15 +169,19 @@ void ComBox::buttonClicked(bool start,
     // When thread finished, delete thread
     connect(_thread, &QThread::finished, _thread, &QThread::deleteLater);
 
-    // Once thread is destroyed, reset button
-    connect(_thread, &QThread::destroyed, [this, button, text] {
+    // Once thread is destroyed, reset buttons
+    connect(_thread, &QThread::destroyed, this, [button, other_button, text] {
       button->setChecked(false);
       button->setText(text);
+      button->setEnabled(true);
+      other_button->setEnabled(true);
     });
 
     _thread->start();
   }
   // Stop running thread
-  else if (_thread && _thread->isRunning())
-    _thread->requestInterruption();
+  else {
+    button->setEnabled(false);
+    if (_thread && _thread->isRunning()) _thread->requestInterruption();
+  }
 }
